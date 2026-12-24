@@ -6,6 +6,7 @@ import About from "./views/About.astro";
 import Blog from "./views/Blog.astro";
 import Home from "./views/Home.astro";
 import Post from "./views/Post.astro";
+import Privacy from "./views/Privacy.astro";
 import Projects from "./views/Projects.astro";
 
 export type RouteProps =
@@ -17,6 +18,7 @@ const views = {
 	about: About,
 	projects: Projects,
 	blog: Blog,
+	privacy: Privacy,
 } satisfies Record<PageName, typeof Home>;
 
 type Props = RouteProps;

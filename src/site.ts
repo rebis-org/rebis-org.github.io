@@ -16,6 +16,7 @@ import {
 	translate,
 } from "./i18n";
 import { cnbIcon, codebergIcon, gitIcon, githubIcon } from "./icons";
+import { privacyDate } from "./privacy";
 import type { IconInput } from "morphicons";
 
 export type Seo = Readonly<{
@@ -180,6 +181,7 @@ export const pages = {
 	},
 	projects: { seo: seo(`Projects | ${site.name}`) },
 	blog: { seo: seo(`Blog | ${site.name}`) },
+	privacy: { seo: seo(`Privacy | ${site.name}`) },
 };
 
 export type PageName = keyof typeof pages;
@@ -191,13 +193,29 @@ export const pageRoutes = [
 	{ page: "about", route: "/about", key: "nav.about" },
 	{ page: "projects", route: "/projects", key: "nav.projects" },
 	{ page: "blog", route: "/blog", key: "nav.blog" },
+	{ page: "privacy", route: "/privacy", key: "nav.privacy" },
 ] satisfies readonly Readonly<{
 	page: PageName;
 	route: string;
 	key: NavigationKey;
 }>[];
 
+const headerPages: ReadonlySet<PageName> = new Set<PageName>([
+	"home",
+	"about",
+	"projects",
+	"blog",
+]);
+
 export const navigation = (locale: Locale): readonly Navigation[] =>
+	pageRoutes
+		.filter(({ page }) => headerPages.has(page))
+		.map(({ route, key }) => ({
+			title: translate(locale, key),
+			link: localized(locale, route),
+		}));
+
+export const footerNavigation = (locale: Locale): readonly Navigation[] =>
 	pageRoutes.map(({ route, key }) => ({
 		title: translate(locale, key),
 		link: localized(locale, route),
@@ -258,6 +276,12 @@ const citations: Record<HeaderPage, (locale: Locale) => Citation> = {
 		{ kind: "text", value: translate(locale, "header.blog.author") },
 		{ kind: "emphasis", value: translate(locale, "header.blog.title") },
 		{ kind: "text", value: translate(locale, "header.blog.publisher") },
+	],
+	privacy: (locale) => [
+		{
+			kind: "text",
+			value: `${translate(locale, "privacy.updated")} ${privacyDate(locale)}`,
+		},
 	],
 };
 

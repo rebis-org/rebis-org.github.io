@@ -13,7 +13,13 @@ import {
 	path,
 	route as currentRoute,
 } from "../link";
-import { navigation, type Seo, site, statusLink } from "../site";
+import {
+	footerNavigation,
+	navigation,
+	type Seo,
+	site,
+	statusLink,
+} from "../site";
 import { themeInit } from "../theme";
 import "../styles/global.css";
 
@@ -26,6 +32,7 @@ interface Props {
 const { seo, locale, stylesheets = [] } = Astro.props;
 const organization = await githubOrganization();
 const links = navigation(locale);
+const footerLinks = footerNavigation(locale);
 const localRoute = currentRoute(Astro.url);
 const alternateLocale: Locale = locale === "en-us" ? "zh-cn" : "en-us";
 const canonical = absolute(Astro.url.pathname, Astro.url);
@@ -164,7 +171,7 @@ const navigationClass =
 					{organization?.name ?? "N/A"}
 				</p>
 				<div class="flex flex-wrap gap-x-6 gap-y-2">
-					{links.map(({ title, link }) => (
+					{footerLinks.map(({ title, link }) => (
 						<a
 							href={href(link)}
 							{...linkAttributes(link)}

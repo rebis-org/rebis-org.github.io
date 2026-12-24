@@ -1,0 +1,37 @@
+---
+import { githubOrganization } from "../../content";
+import type { Locale } from "../../i18n";
+import Layout from "../../layouts/Layout.astro";
+import { privacy } from "../../privacy";
+import { header, pages } from "../../site";
+import Citation from "../Citation.astro";
+import Page from "../Page.astro";
+import Section from "../Section.astro";
+
+interface Props {
+	readonly locale: Locale;
+}
+const { locale } = Astro.props;
+const organization = await githubOrganization();
+const sections = privacy(locale, organization?.email);
+---
+
+<Layout seo={pages.privacy.seo} {locale}>
+	<Page header={header(locale, "privacy")}>
+		{sections.map(({ title, blocks }) => (
+			<Section {title}>
+				<div class="space-y-4 text-sm leading-relaxed text-secondary">
+					{blocks.map((block) =>
+						block.kind === "citation" ? (
+							<p>
+								<Citation parts={block.parts} />
+							</p>
+						) : (
+							<p>{block.value}</p>
+						),
+					)}
+				</div>
+			</Section>
+		))}
+	</Page>
+</Layout>
